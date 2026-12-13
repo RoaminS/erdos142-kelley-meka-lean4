@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage[margin=2.2cm]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{A Complete Lean~4 Formalization of the Kelley--Meka / Bloom--Sisask\\
+Quasi-Polynomial Bound ($\gamma = 1/9$) and $r_3(N) = o(N / \log N)$\\
+for Erd\H{o}s Problem \#142}
+\author{Romain Kocupyr\\
+\texttt{rkocupyr@gmail.com}}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained Lean~4 (\texttt{v4.36.0}, 48 \texttt{module} files, 4,198 lines)
+formalization establishing unconditionally the $k = 3$ branch of the lower-variant threshold
+in Erd\H{o}s Problem \#142 (\texttt{FormalConjectures/\allowbreak ErdosProblems/\allowbreak
+142.lean}), built directly on the verbatim definitions
+\texttt{Set.\allowbreak IsAPOfLengthFree.\allowbreak maxCard} and \texttt{Erdos142.r}:
+\[
+  r_3(N) \;=\; o\!\left(\frac{N}{\log N}\right)
+  \qquad\text{and}\qquad
+  \log N \;\le\; 10^{40}\!\left(1 + \log\frac{2N+1}{r_3(N)}\right)^{\!9}
+  \quad (\forall N \ge 2,\; r_3(N) > 0),
+\]
+corresponding to the quasi-polynomial upper bound
+$r_3(N) \le (2N+1)\exp(1 - (\log N / 10^{40})^{1/9})$ with exponent $\gamma = 1/9$.
+Our formalization develops from scratch the complete Kelley--Meka~\cite{KelleyMeka2023} and
+Bloom--Sisask~\cite{BloomSisask2023} regular Bohr-set density-increment argument over
+$\Z/(2N+1)\Z$: cyclic embedding, Bohr volume, doubling, and regularity, common-centre trimming,
+rank-preserving odd-modulus doubling lifts, signed Gram-moment sifting, deterministic
+Croot--Sisask almost-periodicity on cyclic windows, relative Chang dissociation via
+factor-$1/8$ Riesz products, Parseval Fourier smoothing, and well-founded regular-state
+descent. Both flagship declarations compile with zero \texttt{sorry}, zero compiler warnings
+in all 47 proof modules, and exclusively standard Lean axioms. No claim of informal
+mathematical priority is made; the cases $k \ge 4$ and the general asymptotic formula for
+$r_k(N)$ remain open.
+\end{abstract}
+
+\section{Main Certified Results and Verbatim Definitions}
+
+Following verbatim \texttt{google-deepmind/\allowbreak formal-conjectures}
+(\texttt{Combinatorics/\allowbreak AP/\allowbreak Basic.lean} and
+\texttt{ErdosProblems/\allowbreak 142.lean}), a subset $S \subseteq \N$ satisfies
+\texttt{IsAPOfLengthFree} ($k$-AP-free) if every $t \subseteq S$ forming an arithmetic
+progression of cardinality $k$ satisfies $k \le 1$, and
+\[
+  r_k(N) \;:=\; \sup\bigl\{ |S| : S \subseteq \{1,\dots,N\},\; S \text{ is } k\text{-AP-free} \bigr\}
+  \qquad (\texttt{Erdos142.r}).
+\]
+The main theorems certified in \texttt{Erdos142/\allowbreak LowerThreeClose.lean} and
+compared in \texttt{Challenge.lean} / \texttt{comparator.json} are:
+
+\begin{theorem}[Quasi-Polynomial Bound and $r_3(N) = o(N/\log N)$]\label{thm:main}
+\leavevmode
+\begin{enumerate}
+  \item (\texttt{Erdos142.\allowbreak logBoundThree}) For every integer $N \ge 2$ with
+        $r_3(N) > 0$,
+        \[
+          \log N \;\le\; 10^{40}\left(1 + \log\frac{2N+1}{r_3(N)}\right)^9.
+        \]
+  \item (\texttt{Erdos142.\allowbreak erdos\_142.\allowbreak variants.\allowbreak lower\_three})
+        As $N \to \infty$,
+        \[
+          r_3(N) \;=\; o\!\left(\frac{N}{\log N}\right).
+        \]
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main} closes unconditionally the $k = 3$ branch of
+\texttt{erdos\_142.\allowbreak variants.\allowbreak lower}~\cite{Erdos142Web} with the
+Bloom--Sisask~\cite{BloomSisask2023} exponent $\gamma = 1/9$, improving qualitatively upon
+Roth's~\cite{Roth1953} $o(N)$ bound and the classical $o(N/\log\log N)$ barrier. We make no
+claim of informal priority over Kelley--Meka~\cite{KelleyMeka2023} or
+Bloom--Sisask~\cite{BloomSisask2023}; the threshold $r_k(N) = o_k(N/\log N)$ for $k \ge 4$
+and the general asymptotic formula for $r_k(N)$ remain open.
+
+\section{Overview of the Regular Density-Increment Proof}
+
+Fix $N \ge 2$, a nonempty 3-AP-free subset $A \subseteq \{1,\dots,N\}$, $M := 2N + 1$,
+$L := \log(M / |A|) \ge 0$, $U := 1 + L$, and $\varepsilon := e^{-L} / 10^6$. Because
+$x + z < 2N + 1 = M$ for $x, z \in \{1,\dots,N\}$, the canonical projection
+$F \subseteq \Z/M\Z$ of $A$ has no non-trivial 3-APs modulo $M$
+(\texttt{Erdos142/\allowbreak Bohr.lean}, \texttt{embed}).
+
+\subsection{Regular Bohr Invariant and Descent (\texttt{Local.lean}, \texttt{Gain.lean})}
+
+For a finite frequency set $S \subseteq \N$ of size $d = |S|$ and radius $w \in (0, 1]$, let
+$B(S, w) \subseteq \Z/M\Z$ denote the centered Bohr ball of elements whose phase distance to
+$\Z$ along every frequency $a \in S$ is at most $w$, and define its relative boundary width
+$h(S, \varepsilon) := \varepsilon / (100 (d + 1))$. A Bohr ball $B(S, w)$ is \emph{regular}
+(\texttt{Reg}) if $|B(S, (1+h)w)| \le (1 + \varepsilon)\,|B(S, (1-h)w)|$.
+
+In \texttt{Packing.lean} and \texttt{Regular.lean}, pigeonholing into phase boxes proves
+$|B(S, w)| \ge M (w/2)^d$ (\texttt{volume}) and doubling $|B(S, 2R)| \le 5^d |B(S, R)|$.
+Partitioning $[R/2, R]$ into shifted intervals of width $2hR$ then guarantees a regular radius
+$w \in [R/2, R]$ (\texttt{regularRadius}), and regularity bounds the outgoing shift error
+$|B(S, w) \setminus (B(S, w) + x)| \le \varepsilon |B(S, w)|$ for all $x \in B(S, hw)$
+(\texttt{reg\_shift}).
+
+At step $j \in \N$ with height $t \ge 0$ satisfying $t + j/200 \le L$, the invariant
+\texttt{regularState} maintains a translate $c + B(S, w)$ with
+$|S| \le j \cdot 10^{23} U^6$, $w \ge \exp(-1000 j U)$, regularity \texttt{Reg}, and density
+$\alpha := e^{-t} \le |A \cap (c + B(S, w))| / |B(S, w)|$. Since $e^{1/200} \le 1.01$
+(\texttt{expStep}), any new regular translate of density $\ge 1.01 \alpha$ lowers $t$ to
+$t - 1/200 \ge 0$. Because $t \ge 0$ cannot drop by $1/200$ indefinitely,
+\texttt{heightExit} and \texttt{regularCriterion} force $\log N \le 10^{40} U^9$ whenever the
+local step \texttt{regularGrowth} holds.
+
+\subsection{Deficit, Signed Gram Sifting, and Croot--Sisask}
+
+Assuming $\log N > 10^{40} U^9$, three calls to \texttt{firstRadius} produce nested regular
+radii $u, v, q$ (each losing at most $160 U$ in log-radius). If no translate of $B(S, u)$ or
+$B(S, v)$ reaches density $1.01\alpha$, then \texttt{commonCentre} locates a single centre $x$
+where both shifted balls have density $\ge 0.98\alpha$. Recentering at $x$, writing $\beta$
+for the density on $B_1 = B(S, u)$ and $A_1 = F \cap B_1$, the volume budget
+(\texttt{RadiusBudget.lean}, \texttt{massBudget}) forces $m := \beta |A_1| \ge 100$.
+
+Because $M = 2N + 1$ is odd, doubling is an automorphism of $\Z/M\Z$ and lifting half-frequencies
+by distinct multiples of $M$ (\texttt{DBLift.lean}) preserves formal rank. Setting
+$p = 2\lceil 100 U \rceil$, combining \texttt{rawDeficit}, \texttt{transferMass}, the
+even-degree Gram comparison \texttt{tensorCompare}, binomial shifting \texttt{shiftMoment},
+and \texttt{powerSplit} inside \texttt{gramToFibre} (\texttt{Transfer.lean},
+\texttt{DeficitBridge.lean}) extracts a dense subset $X \subseteq W$ (on a regular ball $W$ of
+radius $r \in [q, v]$) in which strictly fewer than $1\%$ of ordered pairs have raw
+correlation below $1.2 m$.
+
+Next, \texttt{AlmostPeriodsGroup.lean} and \texttt{CSHandoff.lean} apply deterministic
+exponential word concentration (\texttt{sampleTail}, \texttt{Sample.lean}) to estimate
+popular-difference indicators on a local window $Y = W + k(P - P)$ ($k = \lceil 10 U \rceil$)
+by $n$-letter words in $X$. Controlling bad words across translates inside $Y$, pigeonholing
+into a common translation fibre (\texttt{wordPeriods}), and telescoping $k$ steps
+(\texttt{chainProfiles}, \texttt{Glue.lean}) yield a dense set of almost-periods
+$T \subseteq P$ ($\rho \ge \exp(-10^{19} U^6)$) whose $k$-fold difference shifts preserve mean
+correlation strictly above $1.18 m$.
+
+\subsection{Relative Chang Dissociation and Fourier Smoothing (\texttt{ChangFourier.lean}, \texttt{Handoff.lean})}
+
+Set $D_0 := \lceil 10^{22} U^6 \rceil$ and choose a regular Bohr ball $Q$ inside $P$ at scale
+$D_0$. In \texttt{CFRelative.lean} and \texttt{CFNu.lean}, greedy selection extracts a
+maximal dissociated set $\Lambda \subseteq \mathrm{Spec}(T)$ relative to $\mathrm{Spec}(Q)$,
+with the convolution measure $\nu = \mu_{P + D_0 Q} * \mu_Q^{* D_0}$ represented directly as
+finite sums over $\Z/M\Z$. Orientation of $\Lambda$ and the factor-$1/8$ Riesz product Jensen
+bound \texttt{rieszMean} ($\ge |T| e^{|\Lambda|/32}$) force $|\Lambda| < D_0$, keeping the
+new rank within $|S| + D_0 \le (j+1) 10^{23} U^6$. Choosing a regular Bohr ball $B_4$ on the
+updated frequency set costs at most $480 U$ across the three final contractions (total
+log-radius loss $\le 960 U < 1000 U$). Applying Parseval (\texttt{CFParseval.lean}) and
+\texttt{smoothBudget} yields a translate of $B_4$ with density strictly exceeding
+$1.16 \beta \ge 1.16 \cdot 0.98 \alpha > 1.01 \alpha$ (\texttt{localGain}).
+
+Finally, \texttt{LowerThreeClose.lean} transfers the finite bound from arbitrary 3-AP-free
+sets to $r_3(N)$ via \texttt{Nat.sSup\_mem} (\texttt{logBoundThree}), and \texttt{logDecay}
+(\texttt{Decay.lean}) deduces $r_3(N) = o(N/\log N)$ (\texttt{erdos\_142.variants.lower\_three}).
+
+\section{Module Structure and Verification}
+
+Table~\ref{tab:modules} summarizes the 48 Lean~4 (\texttt{v4.36.0}, Mathlib \texttt{fc4f59e5})
+\texttt{module} files (4,198 lines total). All 47 proof modules compile with zero
+\texttt{sorry}, zero compiler warnings, and exclusively \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. Outside Lean,
+\texttt{deliverable/\allowbreak verify\_all.py} runs all 8 standalone Python suites testing
+cyclic embeddings, Bohr regularity, Gram transfers, Croot--Sisask walks, relative Chang
+bounds, and finite descent budgets.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.8cm}@{}}
+\toprule
+Layer & Lean~4.36.0 \texttt{module} files (\texttt{Erdos142/*}) \\
+\midrule
+Verbatim \& Bohr geometry & \texttt{VerbatimDefs}, \texttt{Bohr}, \texttt{Packing}, \texttt{Regular}, \texttt{Window}, \texttt{Basis} \\
+Deficit \& Gram sifting & \texttt{Centre}, \texttt{Deficit}, \texttt{Gram}, \texttt{Moments}, \texttt{Shift}, \texttt{Sift}, \texttt{Fibre}, \texttt{Transfer}, \texttt{Numeric}, \texttt{RadiusBudget}, \texttt{DBLift}, \texttt{DBGeometry}, \texttt{DBKernel}, \texttt{DBMoment}, \texttt{DBTransfer}, \texttt{DBExtract}, \texttt{DeficitBridge} \\
+Croot--Sisask periods & \texttt{Sample}, \texttt{Glue}, \texttt{CSWindow}, \texttt{CSNumeric}, \texttt{CSConcentration}, \texttt{CSWalk}, \texttt{AlmostPeriodsGroup}, \texttt{CSHandoff} \\
+Chang \& Fourier smoothing & \texttt{CFCharacters}, \texttt{CFGeometry}, \texttt{CFRelative}, \texttt{CFNu}, \texttt{CFParseval}, \texttt{CFBudget}, \texttt{ChangFourier}, \texttt{Handoff} \\
+Descent \& Closure & \texttt{Gain}, \texttt{Iterate}, \texttt{Reduction}, \texttt{Decay}, \texttt{Local}, \texttt{LowerThreeClose} \\
+\bottomrule
+\end{tabular}
+\caption{Architecture of the 45 proof modules under \texttt{Erdos142/} (+ \texttt{Challenge}, \texttt{Solution}, \texttt{Erdos142}).}
+\label{tab:modules}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka,
+\emph{Strong bounds for 3-progressions},
+Proc. 64th IEEE FOCS (2023), \url{https://arxiv.org/abs/2302.05537}.
+
+\bibitem{BloomSisask2023}
+T.~F.~Bloom and O.~Sisask,
+\emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions},
+preprint (2023), \url{https://arxiv.org/abs/2309.02353}.
+
+\bibitem{CrootSisask2010}
+E.~Croot and O.~Sisask,
+\emph{A probabilistic technique for finding almost-periods of convolutions},
+Geom. Funct. Anal. \textbf{20} (2010), 1367--1396.
+\url{https://doi.org/10.1007/s00039-010-0101-8}
+
+\bibitem{Chang2002}
+M.-C.~Chang,
+\emph{A polynomial bound in Freiman's theorem},
+Duke Math. J. \textbf{113} (2002), 399--419.
+\url{https://doi.org/10.1215/S0012-7094-02-11333-7}
+
+\bibitem{Roth1953}
+K.~F.~Roth,
+\emph{On certain sets of integers},
+J. London Math. Soc. \textbf{s1-28} (1953), 104--109.
+\url{https://doi.org/10.1112/jlms/s1-28.1.104}
+
+\bibitem{Erdos142Web}
+P.~Erd\H{o}s and T.~Bloom,
+\emph{Erd\H{o}s Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+
+\end{thebibliography}
+
+\end{document}

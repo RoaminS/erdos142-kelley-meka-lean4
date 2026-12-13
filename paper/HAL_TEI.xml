@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <text>
+    <body>
+      <listBibl>
+        <biblFull>
+          <titleStmt>
+            <title xml:lang="en">Kelley-Meka / Bloom-Sisask Quasi-Polynomial Bound (Exponent 1/9) and r_3(N) = o(N / log N) for Erdős Problem #142 in Lean 4</title>
+            <author role="aut">
+              <persName>
+                <forename type="first">Romain</forename>
+                <surname>Kocupyr</surname>
+              </persName>
+              <email>rkocupyr@gmail.com</email>
+            </author>
+          </titleStmt>
+          <publicationStmt>
+            <availability>
+              <licence target="https://spdx.org/licenses/Apache-2.0">Apache-2.0</licence>
+            </availability>
+          </publicationStmt>
+          <notesStmt>
+            <note type="commentary">Machine-checked Lean 4.36.0 formalization assisted by AI proof agents (Codex/Gemini) and verified deterministically by the Lean 4 kernel and comparator.</note>
+            <note type="url">https://github.com/RoaminS/erdos142-kelley-meka-lean4</note>
+          </notesStmt>
+          <sourceDesc>
+            <biblStruct>
+              <analytic>
+                <title xml:lang="en">Kelley-Meka / Bloom-Sisask Quasi-Polynomial Bound (Exponent 1/9) and r_3(N) = o(N / log N) for Erdős Problem #142 in Lean 4</title>
+              </analytic>
+              <monogr>
+                <imprint>
+                  <date type="datePub">2026-12-14</date>
+                </imprint>
+              </monogr>
+            </biblStruct>
+          </sourceDesc>
+          <profileDesc>
+            <langUsage>
+              <language ident="en">English</language>
+            </langUsage>
+            <textClass>
+              <keywords scheme="author">
+                <term xml:lang="en">Lean 4</term>
+                <term xml:lang="en">Formal Verification</term>
+                <term xml:lang="en">Mathlib</term>
+                <term xml:lang="en">Palomar Registry</term>
+                <term xml:lang="en">math.CO</term>
+                <term xml:lang="en">math.NT</term>
+              </keywords>
+              <classCode scheme="halDomain" n="math.math-co"/>
+              <classCode scheme="halDomain" n="math.math-nt"/>
+              <classCode scheme="halTypology" n="UNDEFINED">Preprint</classCode>
+            </textClass>
+            <abstract xml:lang="en">We present a self-contained Lean 4 (v4.36.0, 48 module files, 4,198 lines) formalization establishing unconditionally the $k = 3$ branch of the lower-variant threshold in Erd\H{o}s Problem \#142 (FormalConjectures/ ErdosProblems/ 142.lean), built directly on the verbatim definitions Set. IsAPOfLengthFree. maxCard and Erdos142.r: \[ r_3(N) \;=\; o\!\left(\frac{N}{\log N}\right) \qquad\text{and}\qquad \log N \;\le\; 10^{40}\!\left(1 + \log\frac{2N+1}{r_3(N)}\right)^{\!9} \quad (\forall N \ge 2,\; r_3(N) &gt; 0), \] corresponding to the quasi-polynomial upper bound $r_3(N) \le (2N+1)\exp(1 - (\log N / 10^{40})^{1/9})$ with exponent $\gamma = 1/9$. Our formalization develops from scratch the complete Kelley--Meka \cite{KelleyMeka2023} and Bloom--Sisask \cite{BloomSisask2023} regular Bohr-set density-increment argument over $\Z/(2N+1)\Z$: cyclic embedding, Bohr volume/doubling/regularity, common-centre trimming, rank-preserving odd-modulus doubling lifts, signed Gram-moment sifting, deterministic Croot--Sisask almost-periodicity on cyclic windows, relative Chang dissociation via factor-$1/8$ Riesz products, Parseval Fourier smoothing, and well-founded regular-state descent. Both flagship declarations compile with zero sorry, zero compiler warnings in all 47 proof modules, and exclusively standard Lean axioms. No claim of informal mathematical priority is made; the cases $k \ge 4$ and the general asymptotic formula for $r_k(N)$ remain open.</abstract>
+          </profileDesc>
+        </biblFull>
+      </listBibl>
+    </body>
+  </text>
+</TEI>

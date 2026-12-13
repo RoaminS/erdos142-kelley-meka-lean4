@@ -1,0 +1,206 @@
+{
+  "schema": "antigravity-oneshot-publish/v1",
+  "generated_date": "2026-12-14",
+  "anti_duplicate_doi_policy": {
+    "rule": "Mint at most ONE software DOI (Zenodo) and ONE canonical preprint/paper DOI (choose arXiv OR Valency OR HAL-DOI). Cross-link all other platforms via URL/SWHID without minting competing DOIs for the same manuscript.",
+    "recommended_stack": [
+      "1. GitHub (public repo + CITATION.cff) [Code/Source]",
+      "2. Palomar Registry (Lean 4 kernel verification + immutable proof record) [Formal Verification]",
+      "3. Zenodo (GitHub Release -> permanent Software DOI via .zenodo.json) [Software Archive]",
+      "4. Software Heritage (codemeta.json -> intrinsic SWHID via GitHub/HAL) [Code Preservation]",
+      "5. Primary Preprint (PICK ONE canonical Paper DOI): arXiv (+ HAL mirror/cross-link) OR HAL/Valency if arXiv endorsement is pending"
+    ],
+    "avoid_redundant_multi_spam": [
+      "Do not submit identical drafts simultaneously to arXiv + Preprints.org + Qeios + Research Square + Valency.",
+      "Use Research Square primarily when tied to a Springer Nature journal In Review submission.",
+      "Use Figshare only as an alternative to Zenodo (not both for the same software release)."
+    ]
+  },
+  "canonical_metadata": {
+    "title": "Kelley-Meka / Bloom-Sisask Quasi-Polynomial Bound (Exponent 1/9) and r_3(N) = o(N / log N) for Erdős Problem #142 in Lean 4",
+    "authors": [
+      "Romain Kocupyr"
+    ],
+    "contact_email": "rkocupyr@gmail.com",
+    "license": "Apache-2.0",
+    "version": "v1.0.0",
+    "date": "2026-12-14",
+    "repository": "https://github.com/RoaminS/erdos142-kelley-meka-lean4",
+    "commit": "",
+    "palomar_id": null,
+    "arxiv_categories": [
+      "math.CO",
+      "math.NT"
+    ],
+    "msc2020": [
+      "11B25",
+      "11B30",
+      "05D10"
+    ],
+    "hal_domains": [
+      "math.math-co",
+      "math.math-nt"
+    ],
+    "abstract": "We present a self-contained Lean 4 (v4.36.0, 48 module files, 4,198 lines) formalization establishing unconditionally the $k = 3$ branch of the lower-variant threshold in Erd\\H{o}s Problem \\#142 (FormalConjectures/ ErdosProblems/ 142.lean), built directly on the verbatim definitions Set. IsAPOfLengthFree. maxCard and Erdos142.r: \\[ r_3(N) \\;=\\; o\\!\\left(\\frac{N}{\\log N}\\right) \\qquad\\text{and}\\qquad \\log N \\;\\le\\; 10^{40}\\!\\left(1 + \\log\\frac{2N+1}{r_3(N)}\\right)^{\\!9} \\quad (\\forall N \\ge 2,\\; r_3(N) > 0), \\] corresponding to the quasi-polynomial upper bound $r_3(N) \\le (2N+1)\\exp(1 - (\\log N / 10^{40})^{1/9})$ with exponent $\\gamma = 1/9$. Our formalization develops from scratch the complete Kelley--Meka \\cite{KelleyMeka2023} and Bloom--Sisask \\cite{BloomSisask2023} regular Bohr-set density-increment argument over $\\Z/(2N+1)\\Z$: cyclic embedding, Bohr volume/doubling/regularity, common-centre trimming, rank-preserving odd-modulus doubling lifts, signed Gram-moment sifting, deterministic Croot--Sisask almost-periodicity on cyclic windows, relative Chang dissociation via factor-$1/8$ Riesz products, Parseval Fourier smoothing, and well-founded regular-state descent. Both flagship declarations compile with zero sorry, zero compiler warnings in all 47 proof modules, and exclusively standard Lean axioms. No claim of informal mathematical priority is made; the cases $k \\ge 4$ and the general asymptotic formula for $r_k(N)$ remain open.",
+    "ai_assistance_disclosure": "Formulated, proved, and audited with AI assistance (Codex/Gemini) directed by Romain Kocupyr; every formal theorem is deterministically kernel-checked in Lean 4.36.0.",
+    "references": [
+      {
+        "title": "Strong bounds for 3-progressions",
+        "authors": [
+          "Zander Kelley",
+          "Raghu Meka"
+        ],
+        "identifier": "arXiv:2302.05537",
+        "relationship": "formalizes"
+      },
+      {
+        "title": "An improvement to the Kelley-Meka bounds on three-term arithmetic progressions",
+        "authors": [
+          "Thomas F. Bloom",
+          "Olof Sisask"
+        ],
+        "identifier": "arXiv:2309.02353",
+        "relationship": "formalizes"
+      },
+      {
+        "title": "A probabilistic technique for finding almost-periods of convolutions",
+        "authors": [
+          "Ernie Croot",
+          "Olof Sisask"
+        ],
+        "identifier": "https://doi.org/10.1007/s00039-010-0101-8",
+        "relationship": "background"
+      },
+      {
+        "title": "A polynomial bound in Freiman's theorem",
+        "authors": [
+          "Mei-Chu Chang"
+        ],
+        "identifier": "https://doi.org/10.1215/S0012-7094-02-11333-7",
+        "relationship": "background"
+      },
+      {
+        "title": "On certain sets of integers",
+        "authors": [
+          "Klaus F. Roth"
+        ],
+        "identifier": "https://doi.org/10.1112/jlms/s1-28.1.104",
+        "relationship": "background"
+      },
+      {
+        "title": "Erdős Problem #142",
+        "authors": [
+          "Paul Erdős",
+          "Thomas Bloom"
+        ],
+        "identifier": "https://www.erdosproblems.com/142",
+        "relationship": "background"
+      },
+      {
+        "title": "Formal Conjectures: ErdosProblems/142.lean",
+        "authors": [
+          "The Formal Conjectures Authors"
+        ],
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/142.lean",
+        "relationship": "background"
+      },
+      {
+        "title": "Kelley-Meka / Bloom-Sisask Quasi-Polynomial Bound (Exponent 1/9) and r_3(N) = o(N / log N) for Erdős Problem #142 in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)",
+        "authors": [
+          "Romain Kocupyr"
+        ],
+        "identifier": "https://github.com/RoaminS/erdos142-kelley-meka-lean4/blob/main/paper/PAPER_NOTE.pdf",
+        "relationship": "formalizes"
+      }
+    ]
+  },
+  "platforms": {
+    "palomar_registry": {
+      "role": "formal_verification",
+      "mints_conflicting_doi": false,
+      "url": "https://submit.palomar-registry.org/",
+      "files": [
+        "formalization.yaml",
+        "comparator.json",
+        "Challenge.lean",
+        "Solution.lean"
+      ],
+      "commit": ""
+    },
+    "zenodo": {
+      "role": "software_doi",
+      "mints_conflicting_doi": false,
+      "url": "https://zenodo.org/account/settings/github/",
+      "files": [
+        ".zenodo.json",
+        "CITATION.cff"
+      ],
+      "trigger": "gh release create v1.0.0 --repo RoaminS/erdos142-kelley-meka-lean4"
+    },
+    "software_heritage": {
+      "role": "intrinsic_swhid",
+      "mints_conflicting_doi": false,
+      "url": "https://archive.softwareheritage.org/save/",
+      "files": [
+        "codemeta.json"
+      ],
+      "save_code_now_url": "https://archive.softwareheritage.org/save/origin/https://github.com/RoaminS/erdos142-kelley-meka-lean4/visit/type/git/"
+    },
+    "hal": {
+      "role": "preprint_or_arxiv_mirror_cnrs_inria",
+      "mints_conflicting_doi": false,
+      "url": "https://hal.science/submit/index",
+      "sword_endpoint": "https://api.archives-ouvertes.fr/sword/hal/",
+      "files": [
+        "paper/PAPER_NOTE.pdf",
+        "paper/HAL_TEI.xml",
+        "codemeta.json"
+      ],
+      "domains": [
+        "math.math-co",
+        "math.math-nt"
+      ],
+      "note": "No arXiv endorsement barrier; supports both preprint PDF and software deposit linked to Software Heritage."
+    },
+    "arxiv": {
+      "role": "canonical_preprint_gold_standard",
+      "mints_conflicting_doi": true,
+      "url": "https://arxiv.org/submit",
+      "files": [
+        "paper/arxiv_v1.tar.gz"
+      ],
+      "primary_category": "math.CO",
+      "cross_lists": [
+        "math.NT"
+      ]
+    },
+    "valency": {
+      "role": "instant_doi_ai_review_alternative",
+      "mints_conflicting_doi": true,
+      "url": "https://www.valency.io/publishing/",
+      "files": [
+        "paper/PAPER_NOTE.pdf",
+        "paper/PUBLISH_MANIFEST.json"
+      ],
+      "note": "Instant DOI + automated AI review (OCRS) + live DOI/arXiv citation check; use as primary preprint DOI if not submitting to arXiv, or link existing arXiv/Zenodo DOI to avoid duplicate DOIs."
+    },
+    "optional_backups_use_only_if_needed": {
+      "figshare": {
+        "url": "https://figshare.com/",
+        "note": "Backup software/data DOI only if not using Zenodo."
+      },
+      "preprints_org": {
+        "url": "https://www.preprints.org/",
+        "note": "MDPI-backed 24h preprint DOI; avoid duplicating if already posting to arXiv or Valency."
+      },
+      "research_square": {
+        "url": "https://www.researchsquare.com/",
+        "note": "Best used via Springer Nature In Review journal integration."
+      },
+      "qeios": {
+        "url": "https://www.qeios.com/",
+        "note": "Open post-publication review platform; avoid duplicating canonical arXiv/HAL preprints."
+      }
+    }
+  }
+}
