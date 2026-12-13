@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run all 8 standalone local verification suites (outside Lean) from repository root."""
+"""Run all 9 standalone local verification suites (outside Lean) from repository root."""
 from __future__ import annotations
 
 import subprocess
@@ -16,6 +16,7 @@ SCRIPTS = [
     "handoff.py",
     "chan.py",
     "close.py",
+    "finite_checks.py",
 ]
 
 

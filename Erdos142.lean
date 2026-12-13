@@ -15,5 +15,6 @@ public import Erdos142.Local
 public import Erdos142.Reduction
 public import Erdos142.Transfer
 public import Erdos142.LowerThreeClose
+public import Erdos142.BreakEight
 
 @[expose] public section

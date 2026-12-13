@@ -50,4 +50,12 @@ theorem erdos_142.variants.lower_three :
 
 theorem logBoundThree (N : ℕ) (hn : 2 ≤ N) (hr : 0 < r 3 N) :
     Real.log N ≤ 10^40*(1+Real.log (((2*N+1:ℕ):ℝ)/r 3 N))^9 := by sorry
+
+theorem logBoundThreeBreakSeven :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ), 2 ≤ N → 0 < r 3 N →
+      Real.log N ≤ C * (1 + Real.log (((2 * N + 1 : ℕ) : ℝ) / r 3 N)) ^ 7 := by sorry
+
+theorem logBoundThreeBreakEight :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ), 2 ≤ N → 0 < r 3 N →
+      Real.log N ≤ C * (1 + Real.log (((2 * N + 1 : ℕ) : ℝ) / r 3 N)) ^ 8 := by sorry
 end Erdos142

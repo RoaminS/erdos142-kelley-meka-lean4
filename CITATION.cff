@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: If you use or cite this Lean 4 formalization, please cite it using the metadata
   below.
 type: software
-title: 'Kelley-Meka / Bloom-Sisask Quasi-Polynomial Bound (Exponent 1/9) and r_3(N)
-  = o(N / log N) for Erdős Problem #142 in Lean 4'
+title: 'Iterative Re-Sifting Quasi-Polynomial Bound (Exponent 1/7) and r_3(N) = o(N
+  / log N) for Erdős Problem #142 in Lean 4'
 authors:
 - family-names: Kocupyr
   given-names: Romain
@@ -19,6 +19,6 @@ keywords:
 - 11B25
 - 11B30
 - 05D10
-version: v1.0.0
+version: v2.0.0
 repository-code: https://github.com/RoaminS/erdos142-kelley-meka-lean4
 url: https://github.com/RoaminS/erdos142-kelley-meka-lean4

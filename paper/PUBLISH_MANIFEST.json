@@ -17,16 +17,16 @@
     ]
   },
   "canonical_metadata": {
-    "title": "Kelley-Meka / Bloom-Sisask Quasi-Polynomial Bound (Exponent 1/9) and r_3(N) = o(N / log N) for Erdős Problem #142 in Lean 4",
+    "title": "Iterative Re-Sifting Quasi-Polynomial Bound (Exponent 1/7) and r_3(N) = o(N / log N) for Erdős Problem #142 in Lean 4",
     "authors": [
       "Romain Kocupyr"
     ],
     "contact_email": "rkocupyr@gmail.com",
     "license": "Apache-2.0",
-    "version": "v1.0.0",
+    "version": "v2.0.0",
     "date": "2026-12-14",
     "repository": "https://github.com/RoaminS/erdos142-kelley-meka-lean4",
-    "commit": "",
+    "commit": "6ffe9ee366a13340cb91fe759e94d56eaa0d7d32",
     "palomar_id": null,
     "arxiv_categories": [
       "math.CO",
@@ -41,7 +41,7 @@
       "math.math-co",
       "math.math-nt"
     ],
-    "abstract": "We present a self-contained Lean 4 (v4.36.0, 48 module files, 4,198 lines) formalization establishing unconditionally the $k = 3$ branch of the lower-variant threshold in Erd\\H{o}s Problem \\#142 (FormalConjectures/ ErdosProblems/ 142.lean), built directly on the verbatim definitions Set. IsAPOfLengthFree. maxCard and Erdos142.r: \\[ r_3(N) \\;=\\; o\\!\\left(\\frac{N}{\\log N}\\right) \\qquad\\text{and}\\qquad \\log N \\;\\le\\; 10^{40}\\!\\left(1 + \\log\\frac{2N+1}{r_3(N)}\\right)^{\\!9} \\quad (\\forall N \\ge 2,\\; r_3(N) > 0), \\] corresponding to the quasi-polynomial upper bound $r_3(N) \\le (2N+1)\\exp(1 - (\\log N / 10^{40})^{1/9})$ with exponent $\\gamma = 1/9$. Our formalization develops from scratch the complete Kelley--Meka \\cite{KelleyMeka2023} and Bloom--Sisask \\cite{BloomSisask2023} regular Bohr-set density-increment argument over $\\Z/(2N+1)\\Z$: cyclic embedding, Bohr volume/doubling/regularity, common-centre trimming, rank-preserving odd-modulus doubling lifts, signed Gram-moment sifting, deterministic Croot--Sisask almost-periodicity on cyclic windows, relative Chang dissociation via factor-$1/8$ Riesz products, Parseval Fourier smoothing, and well-founded regular-state descent. Both flagship declarations compile with zero sorry, zero compiler warnings in all 47 proof modules, and exclusively standard Lean axioms. No claim of informal mathematical priority is made; the cases $k \\ge 4$ and the general asymptotic formula for $r_k(N)$ remain open.",
+    "abstract": "We present a self-contained Lean 4 (v4.36.0, 58 module files, 5,310 lines) formalization establishing unconditionally the $k = 3$ branch of the lower-variant threshold in Erd\\H{o}s Problem \\#142 (FormalConjectures/ ErdosProblems/ 142.lean), built directly on the verbatim definitions Set. IsAPOfLengthFree. maxCard and Erdos142.r: \\[ r_3(N) \\;=\\; o\\!\\left(\\frac{N}{\\log N}\\right) \\qquad\\text{and}\\qquad \\log N \\;\\le\\; 10^{40}\\!\\left(1 + \\log\\frac{2N+1}{r_3(N)}\\right)^{\\!7} \\quad (\\forall N \\ge 2,\\; r_3(N) > 0), \\] corresponding to the quasi-polynomial upper bound $r_3(N) \\le (2N+1)\\exp(1 - (\\log N / 10^{40})^{1/7})$ with exponent $\\gamma = 1/7$ (together with the intermediate $\\gamma = 1/8$ and $\\gamma = 1/9$ bounds). Starting from a complete formalization of the Kelley--Meka \\cite{KelleyMeka2023} and Bloom--Sisask \\cite{BloomSisask2023} regular Bohr-set density-increment pipeline over $\\Z/(2N+1)\\Z$ (giving $\\gamma = 1/9$), we add iterative correlation re-sifting inspired by Raghavan \\cite{Raghavan2026}: whenever mean pairwise correlation exceeds $1000\\,m_i$, single-column signed-potential selection doubles the popularity threshold inside a fixed support window while preserving density $\\ge \\beta^2/2$. Stabilizing the true correlation energy shrinks the Croot--Sisask walk from length $k = \\lceil 10 U \\rceil$ to fixed length $k = 10$, cutting word sampling from $U^4$ to $U^2$, added rank per step from $U^6$ to $U^4$, and total log-volume cost from $U^9$ to $U^7$. All four compared declarations compile with zero sorry, zero warnings in all 57 proof modules, and exclusively standard Lean axioms. No claim of informal mathematical priority or analytic world record is made (Raghavan \\cite{Raghavan2026} establishes the asymptotically stronger bound $N\\exp(-c(\\log N)^{1/6}/\\log\\log N)$); $k \\ge 4$ and the general asymptotic formula for $r_k(N)$ remain open.",
     "ai_assistance_disclosure": "Formulated, proved, and audited with AI assistance (Codex/Gemini) directed by Romain Kocupyr; every formal theorem is deterministically kernel-checked in Lean 4.36.0.",
     "references": [
       {
@@ -61,6 +61,14 @@
         ],
         "identifier": "arXiv:2309.02353",
         "relationship": "formalizes"
+      },
+      {
+        "title": "Improved Bounds for 3-Progressions",
+        "authors": [
+          "Rushil Raghavan"
+        ],
+        "identifier": "arXiv:2603.27045",
+        "relationship": "background"
       },
       {
         "title": "A probabilistic technique for finding almost-periods of convolutions",
@@ -105,7 +113,7 @@
         "relationship": "background"
       },
       {
-        "title": "Kelley-Meka / Bloom-Sisask Quasi-Polynomial Bound (Exponent 1/9) and r_3(N) = o(N / log N) for Erdős Problem #142 in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)",
+        "title": "Iterative Re-Sifting Quasi-Polynomial Bound (Exponent 1/7) and r_3(N) = o(N / log N) for Erdős Problem #142 in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)",
         "authors": [
           "Romain Kocupyr"
         ],
@@ -125,7 +133,7 @@
         "Challenge.lean",
         "Solution.lean"
       ],
-      "commit": ""
+      "commit": "6ffe9ee366a13340cb91fe759e94d56eaa0d7d32"
     },
     "zenodo": {
       "role": "software_doi",
@@ -135,7 +143,7 @@
         ".zenodo.json",
         "CITATION.cff"
       ],
-      "trigger": "gh release create v1.0.0 --repo RoaminS/erdos142-kelley-meka-lean4"
+      "trigger": "gh release create v2.0.0 --repo RoaminS/erdos142-kelley-meka-lean4"
     },
     "software_heritage": {
       "role": "intrinsic_swhid",

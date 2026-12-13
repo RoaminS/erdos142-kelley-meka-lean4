@@ -3,7 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Erdos142.erdos_142.variants.lower_three",
-    "Erdos142.logBoundThree"
+    "Erdos142.logBoundThree",
+    "Erdos142.logBoundThreeBreakSeven",
+    "Erdos142.logBoundThreeBreakEight"
   ],
   "permitted_axioms": [
     "propext",

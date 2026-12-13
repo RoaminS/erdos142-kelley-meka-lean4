@@ -1,9 +1,9 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "name": "Kelley-Meka / Bloom-Sisask Quasi-Polynomial Bound (Exponent 1/9) and r_3(N) = o(N / log N) for Erdős Problem #142 in Lean 4",
-  "description": "Self-contained Lean 4 (v4.36.0, 48 module files, 4,198 lines) formalization unconditionally certifying the k = 3 case of Erdos142.erdos_142.variants.lower from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/142.lean), built directly on the verbatim definitions Set.IsAPOfLengthWith, Set.IsAPOfLength, Set.IsAPOfLengthFree, Set.IsAPOfLengthFree.maxCard, and Erdos142.r: (1) Erdos142.erdos_142.variants.lower_three, proving r_3(N) = o(N / log N) as N -> infinity without remaining hypotheses; and (2) Erdos142.logBoundThree, proving the explicit quasi-polynomial inequality log N <= 10^40 * (1 + log ((2*N + 1) / r_3(N)))^9 for every N >= 2 with r_3(N) > 0 (corresponding to exponent gamma = 1/9). The proof formalizes from scratch the complete Kelley-Meka / Bloom-Sisask regular Bohr-set density-increment pipeline over Z/(2N+1)Z: embedding, Bohr packing/doubling/regularity, common-centre density selection, rank-preserving odd-modulus doubling lift, signed Gram-moment sifting, deterministic Croot-Sisask almost-periodicity on cyclic windows, relative Chang dissociation via factor-1/8 Riesz products, Parseval Fourier smoothing, and well-founded regular-state descent transferred to sSup via Nat.sSup_mem. No claim of informal mathematical priority is made over Kelley-Meka (2023) or Bloom-Sisask (2023); erdos_142.variants.lower for k >= 4 and the general asymptotic formula erdos_142 remain open.",
-  "version": "v1.0.0",
+  "name": "Iterative Re-Sifting Quasi-Polynomial Bound (Exponent 1/7) and r_3(N) = o(N / log N) for Erdős Problem #142 in Lean 4",
+  "description": "Self-contained Lean 4 (v4.36.0, 58 module files, 5,310 lines) formalization unconditionally certifying the k = 3 case of Erdos142.erdos_142.variants.lower from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/142.lean), built directly on the verbatim definitions Set.IsAPOfLengthWith, Set.IsAPOfLength, Set.IsAPOfLengthFree, Set.IsAPOfLengthFree.maxCard, and Erdos142.r: (1) Erdos142.erdos_142.variants.lower_three, proving r_3(N) = o(N / log N) as N -> infinity without remaining hypotheses; (2) Erdos142.logBoundThree, proving the Bloom-Sisask exponent gamma = 1/9 inequality log N <= 10^40 * (1 + log ((2*N + 1) / r_3(N)))^9 for all N >= 2 with r_3(N) > 0; (3) Erdos142.logBoundThreeBreakEight (exponent gamma = 1/8, witness C = 10^40); and (4) Erdos142.logBoundThreeBreakSeven (exponent gamma = 1/7, witness C = 10^40 via Erdos142.Seven.explicitSeven), proving log N <= 10^40 * (1 + log ((2*N + 1) / r_3(N)))^7 for all N >= 2 with r_3(N) > 0. The proof develops from scratch the regular Bohr-set density-increment framework over Z/(2N+1)Z (Kelley-Meka 2023, Bloom-Sisask 2023) and adds iterative energy re-sifting inspired by Raghavan (2026, arXiv:2603.27045), stabilizing correlation energy via single-column signed-potential selection to shrink the Croot-Sisask walk to fixed length k = 10, cutting sampling cost from U^4 to U^2 and total log-volume cost from U^9 to U^7. No claim of informal mathematical priority or world-record analytic bound is made (Raghavan 2026 proves the stronger analytic bound exp(-c (log N)^(1/6)/log log N)*N); erdos_142.variants.lower for k >= 4 and the general asymptotic formula erdos_142 remain open.",
+  "version": "v2.0.0",
   "datePublished": "2026-12-14",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "programmingLanguage": [
@@ -34,7 +34,7 @@
   "url": "https://github.com/RoaminS/erdos142-kelley-meka-lean4",
   "softwareHelp": {
     "@type": "CreativeWork",
-    "name": "Comparator-checked Lean 4 formalization (2 declarations)",
+    "name": "Comparator-checked Lean 4 formalization (4 declarations)",
     "url": "https://github.com/RoaminS/erdos142-kelley-meka-lean4/blob/main/paper/PAPER_NOTE.pdf"
   }
 }
