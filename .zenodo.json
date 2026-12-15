@@ -26,13 +26,13 @@
     {
       "scheme": "arxiv",
       "identifier": "arXiv:2302.05537",
-      "relation": "isSupplementTo",
+      "relation": "cites",
       "resource_type": "publication-preprint"
     },
     {
       "scheme": "arxiv",
       "identifier": "arXiv:2309.02353",
-      "relation": "isSupplementTo",
+      "relation": "cites",
       "resource_type": "publication-preprint"
     },
     {
