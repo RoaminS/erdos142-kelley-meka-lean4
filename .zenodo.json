@@ -4,7 +4,8 @@
   "description": "Self-contained Lean 4 (v4.36.0, 58 module files, 5,310 lines) formalization unconditionally certifying the k = 3 case of Erdos142.erdos_142.variants.lower from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/142.lean), built directly on the verbatim definitions Set.IsAPOfLengthWith, Set.IsAPOfLength, Set.IsAPOfLengthFree, Set.IsAPOfLengthFree.maxCard, and Erdos142.r: (1) Erdos142.erdos_142.variants.lower_three, proving r_3(N) = o(N / log N) as N -> infinity without remaining hypotheses; (2) Erdos142.logBoundThree, proving the Bloom-Sisask exponent gamma = 1/9 inequality log N <= 10^40 * (1 + log ((2*N + 1) / r_3(N)))^9 for all N >= 2 with r_3(N) > 0; (3) Erdos142.logBoundThreeBreakEight (exponent gamma = 1/8, witness C = 10^40); and (4) Erdos142.logBoundThreeBreakSeven (exponent gamma = 1/7, witness C = 10^40 via Erdos142.Seven.explicitSeven), proving log N <= 10^40 * (1 + log ((2*N + 1) / r_3(N)))^7 for all N >= 2 with r_3(N) > 0. The proof develops from scratch the regular Bohr-set density-increment framework over Z/(2N+1)Z (Kelley-Meka 2023, Bloom-Sisask 2023) and adds iterative energy re-sifting inspired by Raghavan (2026, arXiv:2603.27045), stabilizing correlation energy via single-column signed-potential selection to shrink the Croot-Sisask walk to fixed length k = 10, cutting sampling cost from U^4 to U^2 and total log-volume cost from U^9 to U^7. No claim of informal mathematical priority or world-record analytic bound is made (Raghavan 2026 proves the stronger analytic bound exp(-c (log N)^(1/6)/log log N)*N); erdos_142.variants.lower for k >= 4 and the general asymptotic formula erdos_142 remain open.",
   "creators": [
     {
-      "name": "Kocupyr, Romain"
+      "name": "Kocupyr, Romain",
+      "orcid": "0009-0004-3798-8232"
     }
   ],
   "license": "Apache-2.0",
@@ -20,7 +21,7 @@
     "11B30",
     "05D10"
   ],
-  "version": "v2.0.0",
+  "version": "v1.0.0",
   "related_identifiers": [
     {
       "scheme": "arxiv",
@@ -48,7 +49,7 @@
     },
     {
       "scheme": "doi",
-      "identifier": "10.1215/S0012-7094-02-11333-7",
+      "identifier": "10.1215/S0012-7094-02-11331-3",
       "relation": "cites",
       "resource_type": "publication-article"
     },

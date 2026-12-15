@@ -1,6 +1,6 @@
 {
   "schema": "antigravity-oneshot-publish/v1",
-  "generated_date": "2026-12-14",
+  "generated_date": "2026-12-15",
   "anti_duplicate_doi_policy": {
     "rule": "Mint at most ONE software DOI (Zenodo) and ONE canonical preprint/paper DOI (choose arXiv OR Valency OR HAL-DOI). Cross-link all other platforms via URL/SWHID without minting competing DOIs for the same manuscript.",
     "recommended_stack": [
@@ -23,10 +23,10 @@
     ],
     "contact_email": "rkocupyr@gmail.com",
     "license": "Apache-2.0",
-    "version": "v2.0.0",
-    "date": "2026-12-14",
+    "version": "v1.0.0",
+    "date": "2026-12-15",
     "repository": "https://github.com/RoaminS/erdos142-kelley-meka-lean4",
-    "commit": "6ffe9ee366a13340cb91fe759e94d56eaa0d7d32",
+    "commit": "8c7b1bb3bdd770019a8a34c4451168fadf85b30c",
     "palomar_id": null,
     "arxiv_categories": [
       "math.CO",
@@ -84,7 +84,7 @@
         "authors": [
           "Mei-Chu Chang"
         ],
-        "identifier": "https://doi.org/10.1215/S0012-7094-02-11333-7",
+        "identifier": "https://doi.org/10.1215/S0012-7094-02-11331-3",
         "relationship": "background"
       },
       {
@@ -133,7 +133,7 @@
         "Challenge.lean",
         "Solution.lean"
       ],
-      "commit": "6ffe9ee366a13340cb91fe759e94d56eaa0d7d32"
+      "commit": "8c7b1bb3bdd770019a8a34c4451168fadf85b30c"
     },
     "zenodo": {
       "role": "software_doi",
@@ -143,7 +143,7 @@
         ".zenodo.json",
         "CITATION.cff"
       ],
-      "trigger": "gh release create v2.0.0 --repo RoaminS/erdos142-kelley-meka-lean4"
+      "trigger": "gh release create v1.0.0 --repo RoaminS/erdos142-kelley-meka-lean4"
     },
     "software_heritage": {
       "role": "intrinsic_swhid",

@@ -20,7 +20,8 @@
 Quasi-Polynomial Bound ($\gamma = 1/7$) and $r_3(N) = o(N / \log N)$\\
 for Erd\H{o}s Problem \#142}
 \author{Romain Kocupyr\\
-\texttt{rkocupyr@gmail.com}}
+\texttt{rkocupyr@gmail.com}\\
+{\small Repository: \url{https://github.com/RoaminS/erdos142-kelley-meka-lean4}}}
 \date{December 14, 2026}
 
 \begin{document}
@@ -105,6 +106,10 @@ proof. The threshold $r_k(N) = o_k(N/\log N)$ for $k \ge 4$ and the general asym
 for $r_k(N)$ remain open.
 
 \section{Overview of the Regular Density-Increment and Re-Sifting Proof}
+
+The underlying strategy is the density-increment method going back to Roth~\cite{Roth1953}, combined
+with Croot--Sisask almost-periodicity~\cite{CrootSisask2010} and Chang's dissociativity
+argument~\cite{Chang2002}.
 
 Fix $N \ge 2$, a nonempty 3-AP-free subset $A \subseteq \{1,\dots,N\}$, $M := 2N + 1$,
 $L := \log(M / |A|) \ge 0$, $U := 1 + L$, and $\varepsilon := e^{-L} / 10^6$. Because
@@ -208,6 +213,13 @@ Re-sifting $\gamma = 1/7$ upgrade & \texttt{ReSift}, \texttt{CapExtraction}, \te
 \label{tab:modules}
 \end{table}
 
+\section*{Use of AI and Responsibility}
+The formulation of the results, the proofs, the Lean development, and their auditing were carried out with
+AI systems (OpenAI Codex and Google Gemini) directed by the author; the text of this note was also prepared with AI
+assistance, and Anthropic's Claude was used to check the bibliography and revise the text. The formal statements
+are checked by the Lean~4.36.0 kernel, which certifies the Lean declarations but not the informal exposition,
+the literature comparison, or novelty. The AI systems are not authors.
+
 \begin{thebibliography}{9}
 
 \bibitem{KelleyMeka2023}
@@ -235,7 +247,7 @@ Geom. Funct. Anal. \textbf{20} (2010), 1367--1396.
 M.-C.~Chang,
 \emph{A polynomial bound in Freiman's theorem},
 Duke Math. J. \textbf{113} (2002), 399--419.
-\url{https://doi.org/10.1215/S0012-7094-02-11333-7}
+\url{https://doi.org/10.1215/S0012-7094-02-11331-3}
 
 \bibitem{Roth1953}
 K.~F.~Roth,

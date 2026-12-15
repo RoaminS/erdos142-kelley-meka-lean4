@@ -7,8 +7,9 @@ title: 'Iterative Re-Sifting Quasi-Polynomial Bound (Exponent 1/7) and r_3(N) = 
 authors:
 - family-names: Kocupyr
   given-names: Romain
+  orcid: https://orcid.org/0009-0004-3798-8232
 license: Apache-2.0
-date-released: '2026-12-14'
+date-released: '2026-12-15'
 keywords:
 - Lean 4
 - formal verification
@@ -19,6 +20,6 @@ keywords:
 - 11B25
 - 11B30
 - 05D10
-version: v2.0.0
+version: v1.0.0
 repository-code: https://github.com/RoaminS/erdos142-kelley-meka-lean4
 url: https://github.com/RoaminS/erdos142-kelley-meka-lean4
