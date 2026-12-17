@@ -4,11 +4,11 @@ Self-contained Lean 4 (`v4.36.0`, Mathlib `fc4f59e5`, **58 `module` files · 5,3
 
 $$r_3(N) \;=\; o\!\left(\frac{N}{\log N}\right) \qquad (\texttt{Erdos142.erdos\_142.variants.lower\_three}),$$
 
-together with the explicit quasi-polynomial quantitative bound at **exponent $\gamma = 1/7$** (strictly improving upon the formalized $\gamma = 1/9$ Bloom–Sisask baseline) for every integer $N \ge 2$ with $r_3(N) > 0$:
+together with the quasi-polynomial quantitative bound at **exponent $\gamma = 1/7$** (strictly improving upon the formalized $\gamma = 1/9$ Bloom–Sisask baseline `Erdos142.logBoundThree` with explicit constant $10^{40}$):
 
-$$\log N \;\le\; 10^{40}\left(1 + \log\frac{2N+1}{r_3(N)}\right)^7 \qquad (\texttt{Erdos142.logBoundThreeBreakSeven}),$$
+$$\exists C > 0,\;\forall N \ge 2,\; r_3(N) > 0 \implies \log N \;\le\; C\left(1 + \log\frac{2N+1}{r_3(N)}\right)^7 \qquad (\texttt{Erdos142.logBoundThreeBreakSeven}),$$
 
-equivalently $r_3(N) \le (2N + 1)\exp\bigl(1 - (\log N / 10^{40})^{1/7}\bigr)$ (with `Erdos142.logBoundThreeBreakEight` at exponent $1/8$ and `Erdos142.logBoundThree` at exponent $1/9$ certified alongside).
+whose concrete Lean proof instantiates $C = 10^{40}$ (via the internal lemma `Erdos142.Seven.explicitSeven`, equivalently $r_3(N) \le (2N + 1)\exp\bigl(1 - (\log N / 10^{40})^{1/7}\bigr)$), alongside `Erdos142.logBoundThreeBreakEight` (existential $C > 0$ at exponent $1/8$, also witnessed internally by $C = 10^{40}$) and `Erdos142.logBoundThree` (explicit constant $10^{40}$ at exponent $1/9$).
 
 > **Honest Scope & Priority Statement:** This repository formalizes in Lean 4.36.0 a complete regular Bohr-set density-increment proof combining **Kelley–Meka (2023)**, **Bloom–Sisask (2023)**, and iterative correlation re-sifting inspired by **Raghavan (2026, `arXiv:2603.27045`)**, whose analytic paper proves the asymptotically stronger bound $r_3(N) \le N \exp(-c (\log N)^{1/6}/\log\log N)$. This repository makes **no claim of informal mathematical priority or world-record analytic bound**, does **not** prove `erdos_142.variants.lower` for $k \ge 4$, and does **not** solve the general asymptotic formula `erdos_142` for $r_k(N)$ (which remains open).
 
@@ -55,6 +55,6 @@ The standalone scripts in [`deliverable/`](deliverable/) (outside Lean verificat
 
 ## Accompanying Note & License
 
-- Accompanying mathematical note: [`paper/PAPER_NOTE.pdf`](paper/PAPER_NOTE.pdf) ([LaTeX source](paper/PAPER_NOTE.tex))
+- Accompanying mathematical note: [`paper/PAPER_NOTE.pdf`](paper/PAPER_NOTE.pdf) ([LaTeX source](paper/PAPER_NOTE.tex)) · Hexagon preprint: [`hexagon:2612.02580v1`](https://hexagonmath.org/2612.02580v1) · Zenodo archive: [`10.5281/zenodo.25248679`](https://doi.org/10.5281/zenodo.25248679)
 - Author & Maintainer: **Romain Kocupyr** (`RoaminS`)
 - License: **Apache-2.0** (see [`LICENSE`](LICENSE))
